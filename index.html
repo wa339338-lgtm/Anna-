@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANNA SCIENCE</title>
+    <style>
+        :root {
+            /* Starbucks Theme - Green & Warm */
+            --sb-green: #1E3932;
+            --sb-dark-green: #0C2A22;
+            --sb-cream: #F2F0E4;
+            --sb-gold: #C6A87C;
+            --sb-brown: #4A2C2A;
+            --sb-light-green: #00704A;
+            --sb-pale: #EBE8E1;
+            --sb-gray: #6B665E;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: var(--sb-cream);
+            min-height: 100vh;
+            color: var(--sb-green);
+            overflow-x: hidden;
+        }
+
+        /* Background symbols - very subtle */
+        .bg-symbols {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-symbols span {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.05;
+            animation: floatUp 35s infinite linear;
+        }
+
+        .bg-symbols span:nth-child(1) { left: 5%; top: 10%; animation-duration: 40s; }
+        .bg-symbols span:nth-child(2) { left: 20%; top: 70%; animation-duration: 35s; }
+        .bg-symbols span:nth-child(3) { left: 40%; top: 20%; animation-duration: 45s; }
+        .bg-symbols span:nth-child(4) { left: 65%; top: 80%; animation-duration: 38s; }
+        .bg-symbols span:nth-child(5) { left: 85%; top: 30%; animation-duration: 42s; }
+        .bg-symbols span:nth-child(6) { left: 95%; top: 90%; animation-duration: 36s; }
+        .bg-symbols span:nth-child(7) { left: 15%; top: 50%; animation-duration: 44s; }
+        .bg-symbols span:nth-child(8) { left: 75%; top: 15%; animation-duration: 37s; }
+        .bg-symbols span:nth-child(9) { left: 35%; top: 85%; animation-duration: 41s; }
+        .bg-symbols span:nth-child(10) { left: 55%; top: 45%; animation-duration: 39s; }
+        .bg-symbols span:nth-child(11) { left: 10%; top: 30%; animation-duration: 43s; }
+        .bg-symbols span:nth-child(12) { left: 90%; top: 60%; animation-duration: 33s; }
+        .bg-symbols span:nth-child(13) { left: 50%; top: 10%; animation-duration: 46s; }
+        .bg-symbols span:nth-child(14) { left: 30%; top: 60%; animation-duration: 34s; }
+        .bg-symbols span:nth-child(15) { left: 70%; top: 50%; animation-duration: 48s; }
+        .bg-symbols span:nth-child(16) { left: 25%; top: 90%; animation-duration: 32s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.05; }
+            90% { opacity: 0.05; }
+            100% { transform: translateY(-100px) rotate(20deg); opacity: 0; }
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 50px 20px; position: relative; }
+
+        .side-emoji {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8rem;
+            opacity: 0.25;
+            z-index: -1;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 8px;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        .side-emoji.left { left: 25px; }
+        .side-emoji.right { right: 25px; }
+
+        .side-emoji .label-cn {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        /* Logo area */
+        .logo-area { text-align: center; margin-bottom: 25px; }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--sb-green);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--sb-gray);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+
+        .tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 35px; }
+
+        .tab {
+            padding: 14px 40px;
+            border-radius: 30px;
+            border: 2px solid var(--sb-green);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--sb-green);
+        }
+
+        .tab.active {
+            background: var(--sb-green);
+            color: var(--sb-cream);
+        }
+
+        .tab:hover:not(.active) {
+            background: rgba(30, 57, 50, 0.1);
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(30, 57, 50, 0.08);
+            border: 1px solid rgba(30, 57, 50, 0.1);
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            color: var(--sb-green);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--sb-gray); font-size: 0.9rem; }
+
+        input, textarea, select {
+            width: 100%;
+            background: var(--sb-pale);
+            border: 1px solid rgba(30, 57, 50, 0.2);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: var(--sb-green);
+            font-size: 15px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--sb-green);
+            box-shadow: 0 0 0 3px rgba(30, 57, 50, 0.1);
+        }
+
+        .btn {
+            background: var(--sb-green);
+            border: none;
+            border-radius: 30px;
+            padding: 14px 32px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--sb-light-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--sb-gold);
+        }
+
+        .btn-secondary:hover {
+            background: #B89A6E;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--sb-green);
+            color: var(--sb-green);
+        }
+
+        .btn-ghost:hover {
+            background: var(--sb-green);
+            color: white;
+        }
+
+        /* Subject */
+        .subject-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: white;
+        }
+
+        .subject-math { background: linear-gradient(135deg, #8B7355, #6B5344); }
+        .subject-bio { background: linear-gradient(135deg, #5D7A5D, #4A634A); }
+        .subject-chem { background: linear-gradient(135deg, #5A6A7A, #4A5A6A); }
+        .subject-phys { background: linear-gradient(135deg, #6A5A5A, #5A4A4A); }
+
+        .course-item {
+            padding: 18px;
+            background: var(--sb-pale);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .course-date { color: var(--sb-gray); font-size: 0.85rem; margin-top: 4px; }
+        .course-homework { color: var(--sb-gray); font-size: 0.85rem; margin-top: 4px; }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 14px;
+        }
+
+        .student-item {
+            padding: 18px;
+            background: var(--sb-pale);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .student-item:hover {
+            background: var(--sb-green);
+            color: white;
+        }
+
+        .student-name { font-weight: 600; margin-bottom: 4px; }
+        .student-count { color: var(--sb-gray); font-size: 0.8rem; }
+
+        .student-item:hover .student-count { color: rgba(255,255,255,0.8); }
+
+        .add-forms { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+
+        /* Student select checkbox */
+        .student-checkbox {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--sb-green);
+            cursor: pointer;
+            background: transparent;
+            color: var(--sb-green);
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .student-checkbox.selected {
+            background: var(--sb-green);
+            color: white;
+        }
+
+        .center-card {
+            padding: 45px;
+            background: white;
+            border-radius: 20px;
+            max-width: 400px;
+            margin: 50px auto;
+            text-align: center;
+            box-shadow: 0 4px 25px rgba(30, 57, 50, 0.1);
+        }
+
+        .center-card h3 { justify-content: center; margin-bottom: 24px; }
+
+        .existing-students { margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(30, 57, 50, 0.1); }
+        .existing-label { color: var(--sb-gray); margin-bottom: 14px; }
+
+        .quick-select { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+        .quick-btn {
+            padding: 10px 22px;
+            border-radius: 25px;
+            border: 1px solid var(--sb-green);
+            cursor: pointer;
+            background: transparent;
+            color: var(--sb-green);
+            transition: all 0.3s ease;
+        }
+
+        .quick-btn:hover {
+            background: var(--sb-green);
+            color: white;
+        }
+
+        .filter-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            background: var(--sb-pale);
+            color: var(--sb-green);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active { background: var(--sb-green); color: white; }
+
+        .section-title { display: flex; gap: 12px; margin-bottom: 20px; }
+
+        .section-btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            background: var(--sb-pale);
+            color: var(--sb-green);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .section-btn.active { background: var(--sb-green); color: white; }
+
+        .mindmap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .knowledge-date { color: var(--sb-green); font-size: 0.8rem; margin-bottom: 8px; font-weight: 500; }
+        .knowledge-points { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .knowledge-point {
+            padding: 8px 14px;
+            background: var(--sb-pale);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .welcome-text { font-size: 1.6rem; font-weight: 600; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in { animation: fadeIn 0.6s ease forwards; }
+        .hidden { display: none; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.6rem; }
+            .tabs { flex-direction: column; align-items: center; }
+            .tab { width: 180px; }
+            .mindmap-grid { grid-template-columns: 1fr; }
+            .student-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-symbols">
+        <span>📐</span>
+        <span>🧬</span>
+        <span>⚗️</span>
+        <span>⚡</span>
+        <span>π</span>
+        <span>∑</span>
+        <span>∞</span>
+        <span>Δ</span>
+        <span>√</span>
+        <span>≈</span>
+        <span>Ω</span>
+        <span>μ</span>
+        <span>📏</span>
+        <span>⚖️</span>
+        <span>🧪</span>
+        <span>🔬</span>
+    </div>
+    <div class="container">
+        <div class="side-emoji left">
+            <span class="label-cn">让事情一件一件做完</span>
+            <span>😊</span><span>😭</span><span>💗</span><span>🍉</span><span>🍇</span><span>📐</span><span>📏</span><span>🔢</span><span>➕</span><span>🛫</span><span>🎓</span><span>📚</span>
+        </div>
+        <div class="side-emoji right">
+            <span class="label-cn">让愿望一个一个实现</span>
+            <span>🛫</span><span>➕</span><span>🔢</span><span>📏</span><span>📐</span><span>🍇</span><span>🍉</span><span>💗</span><span>😭</span><span>😊</span><span>📚</span><span>🎓</span>
+        </div>
+        <h1>ANNA SCIENCE</h1>
+        <p class="subtitle">for my students 💗</p>
+
+        <div class="tabs">
+            <button class="tab" id="teacherTab" onclick="showView('teacher')">Teacher</button>
+            <button class="tab active" id="studentTab" onclick="showView('select')">Student</button>
+        </div>
+
+        <!-- Password View -->
+        <div id="passwordView" class="hidden">
+            <div class="center-card">
+                <h3>Teacher Login</h3>
+                <div class="form-group">
+                    <input type="text" id="teacherName" placeholder="Your name..." style="text-align: center;">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="teacherPassword" placeholder="Password..." style="text-align: center;">
+                </div>
+                <button class="btn" onclick="verifyTeacherPassword()" style="width: 100%;">Login</button>
+                <button class="btn btn-ghost" onclick="showView('select')" style="width: 100%; margin-top: 10px;">Back</button>
+            </div>
+        </div>
+
+        <!-- Teacher View -->
+        <div id="teacherView">
+            <div class="add-forms">
+                <button class="btn" onclick="toggleCourseForm()">+ Add Course</button>
+                <button class="btn btn-secondary" onclick="toggleStudentForm()">+ Add Student</button>
+                <button class="btn" style="background: var(--sb-gold);" onclick="toggleTeacherForm()">+ Add Teacher</button>
+            </div>
+
+            <div id="teacherForm" class="card hidden">
+                <h3>Add New Teacher</h3>
+                <div class="form-group">
+                    <label>Teacher Name</label>
+                    <input type="text" id="newTeacherName" placeholder="Name">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="text" id="newTeacherPassword" placeholder="Password">
+                </div>
+                <div class="form-group">
+                    <label>Initial Students (separated by comma)</label>
+                    <input type="text" id="newTeacherStudents" placeholder="Tom, Lucy, Emma">
+                </div>
+                <button class="btn" onclick="addNewTeacher()">Save Teacher</button>
+            </div>
+
+            <div id="courseForm" class="card hidden">
+                <h3>Add New Course</h3>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="courseDate">
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="courseSubject">
+                        <option value="Math">Math</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Physics">Physics</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="courseContent" rows="3" placeholder="Content..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Homework</label>
+                    <input type="text" id="courseHomework" placeholder="Homework...">
+                </div>
+                <div class="form-group">
+                    <label>Students (select who attends this course)</label>
+                    <div id="studentSelect" class="student-select-grid" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;"></div>
+                </div>
+                <button class="btn" onclick="addCourse()">Save Course</button>
+            </div>
+
+            <div id="studentForm" class="card hidden">
+                <h3>Add New Student</h3>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="studentName" placeholder="Student name">
+                </div>
+                <button class="btn btn-secondary" onclick="addStudent()">Save Student</button>
+            </div>
+
+            <div class="card">
+                <h3>All Courses</h3>
+                <div id="courseList"></div>
+            </div>
+
+            <div class="card">
+                <h3>Student List</h3>
+                <div class="student-grid" id="studentList"></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="downloadExcel()">Download Excel</button>
+            </div>
+        </div>
+
+        <!-- Student Select -->
+        <div id="studentSelectView" class="hidden">
+            <div class="center-card">
+                <h3>Enter Your Name</h3>
+                <div class="form-group">
+                    <input type="text" id="enterName" placeholder="Your name..." style="text-align: center;">
+                </div>
+                <button class="btn" onclick="enterAsStudent()" style="width: 100%;">Start Learning</button>
+
+                <div class="existing-students">
+                    <p class="existing-label">Or select:</p>
+                    <div class="quick-select" id="quickSelect"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Learning -->
+        <div id="studentLearningView" class="hidden">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                    <div>
+                        <p class="welcome-text">Welcome, <span id="studentNameDisplay"></span></p>
+                        <p style="color: var(--sb-gray); margin-top: 8px;">Total: <span id="courseCount">0</span> courses</p>
+                    </div>
+                    <button class="btn btn-ghost" onclick="showView('select')">Back</button>
+                </div>
+                <div class="filter-btns" id="filterBtns"></div>
+            </div>
+
+            <div class="section-title">
+                <button class="section-btn active" id="listBtn" onclick="showSection('list')">Courses</button>
+                <button class="section-btn" id="mindmapBtn" onclick="showSection('mindmap')">Knowledge Map</button>
+            </div>
+
+            <div id="listView"></div>
+            <div id="mindmapView" class="hidden">
+                <div class="mindmap-grid" id="mindmapGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let data = {
+            teachers: [
+                { name: 'Anna', password: 'anna2026', students: [] },
+                { name: 'John', password: 'john2026', students: [] }
+            ],
+            courses: [],
+            students: [],
+            currentTeacher: null
+        };
+
+        // Load data from localStorage or sessionStorage
+        function loadData() {
+            try {
+                let saved = localStorage.getItem('annaScienceData');
+                if (!saved) {
+                    saved = sessionStorage.getItem('annaScienceData');
+                }
+                if (saved) {
+                    data = JSON.parse(saved);
+                    console.log('Data loaded:', data);
+                }
+            } catch (e) {
+                console.error('Load error:', e);
+            }
+        }
+
+        // Save data to both localStorage and sessionStorage
+        function saveData() {
+            try {
+                localStorage.setItem('annaScienceData', JSON.stringify(data));
+                sessionStorage.setItem('annaScienceData', JSON.stringify(data));
+                console.log('Data saved:', data);
+            } catch (e) {
+                console.error('Save error:', e);
+            }
+        }
+
+        let currentView = 'select';
+        let currentStudent = null;
+        let currentFilter = 'All';
+        let currentSection = 'list';
+        let isTeacherVerified = false;
+
+        const subjectConfig = {
+            'Math': { class: 'subject-math', icon: '📐' },
+            'Biology': { class: 'subject-bio', icon: '🧬' },
+            'Chemistry': { class: 'subject-chem', icon: '⚗️' },
+            'Physics': { class: 'subject-phys', icon: '⚡' }
+        };
+
+        function init() {
+            loadData();
+            renderQuickSelect();
+            renderStudentList();
+            renderCourseList();
+            showView('select');
+        }
+
+        function showView(view) {
+            currentView = view;
+            if (view === 'teacher' && !isTeacherVerified) view = 'password';
+
+            document.getElementById('teacherTab').className = view === 'teacher' ? 'tab active' : 'tab';
+            document.getElementById('studentTab').className = view !== 'teacher' && view !== 'password' ? 'tab active' : 'tab';
+
+            document.getElementById('teacherView').className = view === 'teacher' ? '' : 'hidden';
+            document.getElementById('studentSelectView').className = view === 'select' ? '' : 'hidden';
+            document.getElementById('studentLearningView').className = view === 'learning' ? '' : 'hidden';
+            document.getElementById('passwordView').className = view === 'password' ? '' : 'hidden';
+        }
+
+        function checkTeacherPassword() {
+            showView(isTeacherVerified ? 'teacher' : 'password');
+        }
+
+        function verifyTeacherPassword() {
+            const name = document.getElementById('teacherName').value.trim();
+            const password = document.getElementById('teacherPassword').value;
+
+            // Reload data first to ensure we have latest
+            loadData();
+
+            const teacher = data.teachers.find(t => t.name === name && t.password === password);
+
+            if (teacher) {
+                isTeacherVerified = true;
+                data.currentTeacher = teacher;
+                document.getElementById('teacherName').value = '';
+                document.getElementById('teacherPassword').value = '';
+
+                // Set students based on teacher
+                data.students = teacher.students.map((s, i) => ({ id: i + 1, name: s }));
+
+                renderCourseList();
+                renderStudentList();
+                showView('teacher');
+            } else {
+                alert('Incorrect name or password');
+            }
+        }
+
+        function toggleCourseForm() {
+            const form = document.getElementById('courseForm');
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) {
+                renderStudentSelect();
+            }
+        }
+
+        function renderStudentSelect() {
+            const container = document.getElementById('studentSelect');
+            container.innerHTML = data.students.map((s, i) => `
+                <span class="student-checkbox" id="studentCb_${i}" onclick="toggleStudentCb(${i})">${s.name}</span>
+            `).join('');
+        }
+
+        function toggleStudentCb(index) {
+            document.getElementById('studentCb_' + index).classList.toggle('selected');
+        }
+
+        function toggleStudentForm() {
+            document.getElementById('studentForm').classList.toggle('hidden');
+        }
+
+        function toggleTeacherForm() {
+            document.getElementById('teacherForm').classList.toggle('hidden');
+        }
+
+        function addNewTeacher() {
+            const name = document.getElementById('newTeacherName').value.trim();
+            const password = document.getElementById('newTeacherPassword').value.trim();
+            const studentsStr = document.getElementById('newTeacherStudents').value;
+
+            if (!name || !password) {
+                alert('Please enter name and password'); return;
+            }
+
+            if (data.teachers.find(t => t.name === name)) {
+                alert('Teacher already exists'); return;
+            }
+
+            const students = studentsStr ? studentsStr.split(',').map(s => s.trim()).filter(s => s) : [];
+
+            data.teachers.push({ name, password, students });
+            saveData();
+
+            document.getElementById('newTeacherName').value = '';
+            document.getElementById('newTeacherPassword').value = '';
+            document.getElementById('newTeacherStudents').value = '';
+
+            alert(`Teacher "${name}" added successfully!`);
+            document.getElementById('teacherForm').classList.add('hidden');
+        }
+
+        function addCourse() {
+            const date = document.getElementById('courseDate').value;
+            const subject = document.getElementById('courseSubject').value;
+            const content = document.getElementById('courseContent').value;
+            const homework = document.getElementById('courseHomework').value;
+
+            if (!date || !content) { alert('Please fill required fields'); return; }
+
+            // Get selected students
+            const selectedStudents = data.students
+                .filter((_, i) => document.getElementById('studentCb_' + i)?.classList.contains('selected'))
+                .map(s => s.name);
+
+            data.courses.unshift({
+                id: Date.now(), date, subject, content, homework,
+                studentIds: selectedStudents.length > 0 ? selectedStudents : [],
+                teacher: data.currentTeacher.name
+            });
+            saveData();
+
+            document.getElementById('courseDate').value = '';
+            document.getElementById('courseContent').value = '';
+            document.getElementById('courseHomework').value = '';
+
+            renderCourseList();
+            renderStudentList();
+            renderQuickSelect();
+            renderFilters();
+            document.getElementById('courseForm').classList.add('hidden');
+            alert('Course saved!');
+        }
+
+        function addStudent() {
+            const name = document.getElementById('studentName').value;
+            if (!name) { alert('Please enter name'); return; }
+
+            // Add to current teacher's student list
+            const teacher = data.teachers.find(t => t.name === data.currentTeacher.name);
+            if (teacher && !teacher.students.includes(name)) {
+                teacher.students.push(name);
+            }
+
+            data.students.push({ id: Date.now(), name });
+            saveData();
+            document.getElementById('studentName').value = '';
+
+            renderStudentList();
+            renderQuickSelect();
+            document.getElementById('studentForm').classList.add('hidden');
+            alert('Student added and saved!');
+        }
+
+        function renderCourseList() {
+            const container = document.getElementById('courseList');
+            const teacherCourses = data.courses.filter(c => !c.teacher || c.teacher === data.currentTeacher?.name);
+            container.innerHTML = teacherCourses.map(course => `
+                <div class="course-item fade-in">
+                    <span class="subject-tag ${subjectConfig[course.subject].class}">${subjectConfig[course.subject].icon} ${course.subject}</span>
+                    <p style="margin-top: 8px;">${course.content}</p>
+                    <p class="course-date">${course.date} | HW: ${course.homework}</p>
+                    <p class="course-date">Students: ${course.studentIds?.join(', ') || 'None'}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderStudentList() {
+            const container = document.getElementById('studentList');
+            container.innerHTML = data.students.map(student => {
+                const count = data.courses.filter(c =>
+                    c.studentIds && c.studentIds.includes(student.name) &&
+                    (!c.teacher || c.teacher === data.currentTeacher?.name)
+                ).length;
+                return `
+                    <div class="student-item" onclick="viewStudent('${student.name}')">
+                        <p class="student-name">${student.name}</p>
+                        <p class="student-count">${count} courses</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderQuickSelect() {
+            const container = document.getElementById('quickSelect');
+            container.innerHTML = data.students.map(s => `
+                <button class="quick-btn" onclick="quickEnter('${s.name}')">${s.name}</button>
+            `).join('');
+        }
+
+        function enterAsStudent() {
+            const name = document.getElementById('enterName').value.trim();
+            if (!name) { alert('Please enter name'); return; }
+            viewStudent(name);
+        }
+
+        function quickEnter(name) { viewStudent(name); }
+
+        function viewStudent(name) {
+            currentStudent = name;
+            currentFilter = 'All';
+
+            if (!data.students.find(s => s.name === name)) {
+                data.students.push({ id: Date.now(), name });
+                saveData();
+                renderStudentList();
+                renderQuickSelect();
+            }
+
+            showView('learning');
+            document.getElementById('studentNameDisplay').textContent = name;
+            document.getElementById('courseCount').textContent = data.courses.filter(c => c.studentIds && c.studentIds.includes(name)).length;
+
+            renderFilters();
+            renderStudentCourses();
+            renderMindmap();
+        }
+
+        function renderFilters() {
+            const container = document.getElementById('filterBtns');
+            const subjects = ['All', ...Object.keys(subjectConfig)];
+
+            container.innerHTML = subjects.map(subject => {
+                const count = currentStudent
+                    ? data.courses.filter(c => c.studentIds && c.studentIds.includes(currentStudent) && (subject === 'All' || c.subject === subject)).length
+                    : 0;
+                return `<button class="filter-btn ${currentFilter === subject ? 'active' : ''}" onclick="setFilter('${subject}')">${subject} (${count})</button>`;
+            }).join('');
+        }
+
+        function setFilter(subject) {
+            currentFilter = subject;
+            renderFilters();
+            renderStudentCourses();
+        }
+
+        function renderStudentCourses() {
+            const container = document.getElementById('listView');
+            let courses = data.courses.filter(c => c.studentIds && c.studentIds.includes(currentStudent));
+            if (currentFilter !== 'All') courses = courses.filter(c => c.subject === currentFilter);
+
+            container.innerHTML = courses.map((course, idx) => `
+                <div class="card fade-in" style="animation-delay: ${idx * 0.1}s">
+                    <span class="subject-tag ${subjectConfig[course.subject].class}">${subjectConfig[course.subject].icon} ${course.subject}</span>
+                    <span style="color: var(--sb-gray); margin-left: 10px;">${course.date}</span>
+                    <p style="margin-top: 12px; font-size: 1.05rem;">${course.content}</p>
+                    <p style="color: var(--sb-gray); margin-top: 8px;">Homework: ${course.homework}</p>
+                </div>
+            `).join('') || '<div class="card" style="text-align: center; color: var(--sb-gray);">No records</div>';
+        }
+
+        function showSection(section) {
+            currentSection = section;
+            document.getElementById('listBtn').className = section === 'list' ? 'section-btn active' : 'section-btn';
+            document.getElementById('mindmapBtn').className = section === 'mindmap' ? 'section-btn active' : 'section-btn';
+            document.getElementById('listView').className = section === 'list' ? '' : 'hidden';
+            document.getElementById('mindmapView').className = section === 'mindmap' ? '' : 'hidden';
+        }
+
+        function renderMindmap() {
+            const container = document.getElementById('mindmapGrid');
+            container.innerHTML = Object.keys(subjectConfig).map(subject => {
+                const courses = data.courses.filter(c => c.studentIds && c.studentIds.includes(currentStudent) && c.subject === subject);
+                return `
+                    <div class="card">
+                        <span class="subject-tag ${subjectConfig[subject].class}">${subjectConfig[subject].icon} ${subject}</span>
+                        <div style="margin-top: 16px;">
+                            ${courses.map(course => {
+                                const points = course.content.split(/[,，、]/).filter(p => p.trim());
+                                return `
+                                    <div class="knowledge-date">${course.date}</div>
+                                    <div class="knowledge-points">
+                                        ${points.map(p => `<span class="knowledge-point">${p}</span>`).join('')}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${courses.length === 0 ? '<p style="color: var(--sb-gray); text-align: center;">No courses</p>' : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        init();
+
+        // Download Excel function
+        function downloadExcel() {
+            const courses = data.courses.filter(c => !c.teacher || c.teacher === data.currentTeacher?.name);
+
+            // Create CSV content
+            let csv = 'Date,Subject,Content,Homework,Students,Teacher\n';
+            courses.forEach(course => {
+                const students = course.studentIds?.join('; ') || '';
+                csv += `"${course.date}","${course.subject}","${course.content}","${course.homework}","${students}","${course.teacher || ''}"\n`;
+            });
+
+            // Create and download file
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${data.currentTeacher?.name || 'Teacher'}_courses_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+        }
+    </script>
+</body>
+</html>
